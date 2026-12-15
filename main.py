@@ -116,11 +116,13 @@ def sparkle(cx, cy, r, rgb, alpha=255):
              (cx - r * 0.22, cy - r * 0.22)], rgb, alpha)
 
 
-# palette
-CREAM = (250, 231, 199)
-PEACH = (244, 205, 158)
-FLOOR = (176, 106, 64)
-FLOOR_D = (146, 82, 46)
+# palette — v2 revision: deep warm kitchen so the golden loaf, white
+# flour and the robot's glowing face pop at thumbnail size (v1's pale
+# cream wall washed the loaf out and the window/shelf competed).
+CREAM = (74, 44, 52)
+PEACH = (146, 78, 52)
+FLOOR = (104, 58, 36)
+FLOOR_D = (78, 40, 26)
 TEAL = (24, 128, 133)
 TEAL_D = (16, 96, 104)
 FACE = (18, 43, 54)
@@ -142,35 +144,21 @@ def background():
         t = y / H
         rgb = tuple(int(CREAM[i] + (PEACH[i] - CREAM[i]) * t) for i in range(3))
         _blend_row(y, 0, W - 1, rgb, 255)
-    ellipse(512, 470, 470, 440, (255, 240, 208), 90)
-    ellipse(512, 470, 380, 360, (255, 244, 218), 80)
-    # window, left
-    rrect(52, 128, 178, 322, 88, (255, 250, 236))
-    rrect(68, 144, 146, 290, 72, (186, 226, 218))
-    ellipse(112, 208, 34, 34, (255, 214, 110))
-    capsule(141, 148, 141, 430, 10, (255, 250, 236))
-    capsule(72, 292, 210, 292, 10, (255, 250, 236))
-    # shelf with jars, right
-    rrect(786, 306, 196, 16, 8, WOOD)
-    for x, w, h, c in [(800, 46, 92, (216, 138, 112)),
-                       (856, 52, 118, (122, 184, 168)),
-                       (918, 48, 84, (232, 188, 110))]:
-        rrect(x, 306 - h, w, h, 10, c)
-        rrect(x - 3, 306 - h - 14, w + 6, 16, 7, WOOD_D)
-        ellipse(x + w / 2, 306 - h / 2, w * 0.3, h * 0.28, (255, 255, 255), 46)
-    # pendant lamps
-    for cx in (128, 896):
-        capsule(cx, 0, cx, 66, 6, WOOD_D)
-        polygon([(cx - 52, 118), (cx + 52, 118), (cx + 26, 64),
-                 (cx - 26, 64)], TEAL_D)
-        ellipse(cx, 122, 34, 13, AMBER)
-        ellipse(cx, 150, 74, 44, (255, 214, 120), 42)
+    # one warm spotlight behind robot + loaf; kitchen only as dim hints
+    ellipse(512, 475, 505, 475, (255, 205, 125), 38)  # one soft glow
+    # pendant lamps, small and high
+    for cx in (120, 904):
+        capsule(cx, 0, cx, 54, 6, (40, 24, 24))
+        polygon([(cx - 46, 100), (cx + 46, 100), (cx + 22, 52),
+                 (cx - 22, 52)], TEAL_D)
+        ellipse(cx, 104, 30, 12, AMBER)
+        ellipse(cx, 132, 66, 40, (255, 214, 120), 55)
     # floor
     polygon([(0, 884), (1024, 884), (1024, 1024), (0, 1024)], FLOOR)
     polygon([(0, 884), (1024, 884), (1024, 900), (0, 900)], FLOOR_D)
     for x in (140, 330, 520, 710, 900):
         capsule(x, 1024, x + 46, 902, 5, FLOOR_D, 120)
-    ellipse(512, 962, 300, 40, (120, 64, 34), 70)
+    ellipse(512, 962, 320, 42, (40, 20, 14), 110)
 
 
 def flour_sack():
@@ -193,19 +181,24 @@ def flour_sack():
     for dy in (0, 12, 24):
         ellipse(166, 902 + dy, 9, 13, (222, 172, 88))
         ellipse(190, 902 + dy, 9, 13, (222, 172, 88))
-    # flour cloud puffs drifting up from the sack
-    for cx, cy, r, a in [(258, 820, 30, 120), (300, 772, 22, 95),
-                         (222, 756, 17, 80), (338, 716, 14, 65)]:
+    # flour cloud: big readable puffs — the "lost a fight" punchline
+    for cx, cy, r, a in [(262, 818, 48, 105), (316, 764, 38, 92),
+                         (222, 752, 34, 90), (282, 706, 28, 80),
+                         (356, 700, 24, 100), (706, 706, 28, 72),
+                         (758, 660, 22, 66), (800, 720, 19, 85)]:
         ellipse(cx, cy, r, r * 0.78, FLOUR, a)
 
 
 def robot():
-    # legs: one planted, one kicked up in triumph
-    capsule(452, 876, 444, 934, 44, TEAL_D)
-    ellipse(440, 950, 62, 24, TEAL_D)
-    ellipse(440, 942, 62, 20, TEAL)
-    capsule(592, 868, 660, 908, 44, TEAL_D)
-    ellipse(692, 902, 60, 24, TEAL)
+    # legs: wide braced stance, right foot sliding in spilled flour
+    capsule(446, 870, 408, 932, 52, TEAL_D)
+    ellipse(398, 950, 68, 25, TEAL_D)
+    ellipse(398, 941, 68, 21, TEAL)
+    capsule(590, 868, 676, 916, 52, TEAL_D)
+    ellipse(716, 928, 66, 24, TEAL)
+    ellipse(716, 920, 66, 20, TEAL_D)
+    for cx, a in [(790, 170), (848, 130), (896, 95)]:
+        ellipse(cx, 946, 34, 10, FLOUR, a)   # skid marks
     # body
     blob([(356, 742), (372, 660), (452, 622), (580, 622), (656, 664),
           (672, 756), (652, 862), (560, 892), (452, 892), (372, 858)],
@@ -217,8 +210,9 @@ def robot():
     polygon([(404, 716), (624, 716), (628, 748), (400, 748)], APRON_D)
     capsule(404, 716, 372, 668, 13, APRON_D)
     capsule(624, 716, 656, 668, 13, APRON_D)
-    for cx, cy, rx, ry, a in [(448, 842, 44, 24, 120), (592, 770, 34, 20, 95),
-                               (500, 742, 52, 15, 80), (420, 776, 22, 30, 90)]:
+    for cx, cy, rx, ry, a in [(448, 842, 42, 22, 68), (592, 770, 34, 19, 60),
+                               (500, 742, 48, 15, 55), (420, 776, 21, 28, 95),
+                               (606, 850, 30, 16, 92)]:
         ellipse(cx, cy, rx, ry, FLOUR, a)
     # flour handprint on the apron
     ellipse(522, 828, 27, 31, FLOUR, 235)
@@ -226,13 +220,17 @@ def robot():
                       (27, -36, 10), (38, -8, 10)]:
         capsule(522 + dx * 0.4, 812 + dy * 0.4, 522 + dx, 812 + dy,
                 r * 1.5, FLOUR, 235)
-    # arms hoisting the board
-    capsule(392, 688, 262, 512, 52, TEAL)
-    capsule(262, 512, 214, 392, 46, TEAL)
-    capsule(640, 688, 768, 528, 52, TEAL)
-    capsule(768, 528, 816, 436, 46, TEAL)
-    ellipse(300, 590, 20, 34, AMBER)   # elbow lights
-    ellipse(730, 600, 20, 34, AMBER)
+    # arms hoisting the board: thick, elbows bent under the strain,
+    # flour-dusted along their length
+    capsule(392, 688, 252, 516, 62, TEAL)
+    capsule(252, 516, 198, 368, 56, TEAL)
+    capsule(640, 688, 782, 548, 62, TEAL)
+    capsule(782, 548, 838, 468, 56, TEAL)
+    for cx, cy, r, a in [(300, 570, 26, 150), (226, 450, 22, 140),
+                         (724, 606, 26, 150), (812, 512, 20, 135)]:
+        ellipse(cx, cy, r, r * 0.8, FLOUR, a)
+    ellipse(278, 580, 20, 34, AMBER)   # elbow lights
+    ellipse(742, 612, 20, 34, AMBER)
     # head: white helmet rim, dark screen face
     ellipse(512, 572, 208, 176, (240, 248, 246))
     ellipse(512, 584, 208, 168, (214, 232, 230))
@@ -248,18 +246,20 @@ def robot():
     capsule(636, 452, 700, 398, 11, TEAL_D)
     ellipse(708, 392, 17, 17, AMBER)
     ellipse(702, 386, 6, 6, (255, 244, 210))
-    # flour dusted across the face: forehead smear + cheek patch
-    ellipse(466, 476, 46, 17, FLOUR, 185)
-    ellipse(392, 548, 20, 34, FLOUR, 150)
-    ellipse(614, 508, 26, 13, FLOUR, 160)
-    for cx, cy, r in [(492, 462, 9), (540, 470, 7), (372, 612, 8),
-                      (648, 560, 7), (430, 664, 8)]:
-        ellipse(cx, cy, r, r, FLOUR, 170)
+    # flour dusted across the face: a white cap + cheek patch, big
+    # enough to read as flour (not grey spots) at thumbnail size
+    ellipse(470, 472, 70, 26, FLOUR, 190)
+    ellipse(396, 540, 24, 40, FLOUR, 165)
+    ellipse(622, 500, 32, 17, FLOUR, 160)
+    ellipse(512, 438, 52, 19, FLOUR, 175)
+    for cx, cy, r in [(492, 462, 12), (548, 468, 10), (370, 620, 11),
+                      (652, 562, 10), (428, 668, 11)]:
+        ellipse(cx, cy, r, r, FLOUR, 210)
     # eyes: one wide and hopeful, one squinting with pride
-    ellipse(446, 578, 30, 42, AMBER)
-    ellipse(457, 562, 11, 15, (255, 252, 240))
-    capsule(540, 592, 578, 566, 17, AMBER)
-    capsule(578, 566, 616, 590, 17, AMBER)
+    ellipse(446, 580, 36, 50, AMBER)
+    ellipse(459, 560, 13, 18, (255, 252, 240))
+    capsule(536, 596, 580, 564, 22, AMBER)
+    capsule(580, 564, 624, 594, 22, AMBER)
     # cheeks + open delighted mouth
     ellipse(412, 644, 36, 21, PINK, 215)
     ellipse(612, 644, 36, 21, PINK, 215)
@@ -269,49 +269,63 @@ def robot():
 
 
 def board_and_loaf():
-    # tilted board, right end dipping under the weight
-    polygon([(150, 352), (872, 428), (866, 458), (146, 382)], WOOD)
-    polygon([(150, 352), (872, 428), (870, 440), (148, 364)], (178, 120, 70))
-    # the loaf: huge, lopsided, right lobe sagging over the board's edge
-    blob([(196, 356), (216, 252), (306, 176), (452, 128), (614, 138),
-          (738, 196), (816, 288), (838, 392), (820, 478), (762, 512),
-          (716, 470), (700, 420), (560, 398), (368, 376), (240, 366)],
+    # v2: board strongly tilted and VISIBLE below the loaf (v1 hid it),
+    # loaf truly lopsided — high dome left, right lobe drooping down
+    # past the board's edge beside the robot's head like it is melting.
+    polygon([(96, 318), (918, 462), (908, 506), (88, 362)], WOOD_D)
+    polygon([(96, 318), (918, 462), (914, 484), (92, 340)], (196, 138, 82))
+    ellipse(104, 340, 16, 22, (226, 176, 112))
+    ellipse(912, 484, 15, 21, (226, 176, 112))
+    # drop shadow of the loaf on the board / background
+    blob([(186, 372), (206, 244), (316, 152), (500, 108), (682, 150),
+          (806, 244), (884, 378), (896, 522), (852, 606), (776, 588),
+          (742, 492), (706, 448), (540, 414), (340, 384), (230, 378)],
+         (52, 26, 18), 130)
+    # the loaf
+    blob([(172, 356), (194, 230), (304, 138), (488, 94), (670, 136),
+          (794, 230), (872, 364), (884, 508), (840, 592), (764, 574),
+          (730, 478), (694, 434), (528, 400), (328, 370), (216, 364)],
          CRUST)
-    blob([(240, 330), (268, 238), (360, 176), (492, 150), (622, 168),
-          (716, 226), (772, 312), (700, 356), (480, 344), (320, 344)],
+    blob([(222, 330), (252, 224), (356, 156), (492, 128), (624, 156),
+          (722, 228), (782, 322), (700, 368), (470, 348), (300, 350)],
          CRUST_L)
-    # sagging lobe shading + crease where it folds over the edge
-    blob([(716, 420), (762, 512), (820, 478), (838, 392), (812, 330),
-          (756, 368)], CRUST_D, 150)
-    capsule(712, 428, 772, 492, 13, (128, 70, 26), 160)
-    # flour dusting on the crust
-    for cx, cy, rx, ry, a in [(360, 196, 66, 24, 130), (540, 168, 74, 22, 120),
-                               (678, 224, 52, 20, 110), (288, 272, 40, 17, 100),
-                               (756, 322, 34, 15, 90)]:
+    # sagging lobe: darker underside + deep crease where it folds over
+    blob([(730, 478), (764, 574), (840, 592), (884, 508), (872, 364),
+          (800, 420), (752, 430)], CRUST_D, 170)
+    capsule(724, 452, 790, 548, 16, (110, 58, 20), 190)
+    capsule(748, 438, 812, 520, 10, (110, 58, 20), 140)
+    # flour dusting on the crust: big white patches, readable small
+    for cx, cy, rx, ry, a in [(360, 188, 62, 20, 78), (548, 158, 68, 19, 72),
+                               (688, 214, 46, 17, 66), (272, 272, 38, 15, 60),
+                               (772, 318, 32, 13, 92), (452, 238, 42, 14, 85)]:
         ellipse(cx, cy, rx, ry, FLOUR, a)
-    # scoring slashes following the lean
-    for (x1, y1), (x2, y2) in [((318, 252), (438, 322)),
-                               ((452, 216), (584, 296)),
-                               ((592, 224), (716, 316)),
-                               ((712, 300), (796, 384))]:
-        capsule(x1, y1 + 7, x2, y2 + 7, 25, CRUST_D, 130)
-        capsule(x1, y1, x2, y2, 23, SCORE)
+    # scoring: short curved pale slashes (v1's straight sticks read
+    # as fries); each slash is three segments following the dome
+    for pts in [[(306, 238), (372, 282), (446, 306)],
+                [(452, 196), (530, 244), (612, 270)],
+                [(598, 208), (672, 258), (740, 300)],
+                [(716, 300), (776, 356), (820, 420)]]:
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            capsule(x1, y1 + 6, x2, y2 + 6, 21, CRUST_D, 140)
+            capsule(x1, y1, x2, y2, 24, SCORE, 210)
+            capsule(x1, y1, x2, y2, 8, CRUST_L, 200)
     # crumbs tumbling off the sagging end
-    for cx, cy, r in [(852, 520, 10), (828, 574, 8), (864, 622, 7),
-                      (806, 640, 6), (846, 688, 5)]:
+    for cx, cy, r in [(872, 632, 13), (838, 688, 10), (884, 736, 9),
+                      (812, 752, 8), (858, 800, 7)]:
         ellipse(cx, cy, r, r * 0.8, CRUST_L)
-    # flour puffs where loaf meets board
-    for cx, cy, r, a in [(196, 368, 34, 130), (852, 452, 30, 120),
-                         (150, 322, 20, 90), (884, 408, 18, 85)]:
+    # flour burst where loaf meets board, both ends
+    for cx, cy, r, a in [(182, 368, 46, 200), (884, 478, 42, 190),
+                         (128, 314, 28, 160), (936, 428, 26, 150),
+                         (240, 402, 30, 150)]:
         ellipse(cx, cy, r, r * 0.72, FLOUR, a)
     # hands gripping the board ends, fingers curled over the top
-    for hx, hy in [(206, 380), (818, 452)]:
-        ellipse(hx, hy, 34, 32, TEAL_D)
-        ellipse(hx, hy - 6, 30, 27, TEAL)
-        for dx in (-20, 0, 20):
-            capsule(hx + dx, hy - 18, hx + dx, hy - 44, 15, TEAL_D)
-            ellipse(hx + dx, hy - 46, 8, 8, FLOUR, 200)
-        ellipse(hx, hy + 8, 20, 12, FLOUR, 130)
+    for hx, hy in [(188, 362), (846, 482)]:
+        ellipse(hx, hy, 40, 38, TEAL_D)
+        ellipse(hx, hy - 7, 36, 32, TEAL)
+        for dx in (-24, 0, 24):
+            capsule(hx + dx, hy - 20, hx + dx, hy - 52, 18, TEAL_D)
+            ellipse(hx + dx, hy - 55, 10, 10, FLOUR, 220)
+        ellipse(hx, hy + 10, 24, 14, FLOUR, 170)
 
 
 def sparkles():
